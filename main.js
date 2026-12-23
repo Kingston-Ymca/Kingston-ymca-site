@@ -1,6 +1,6 @@
 // Kingston YMCA — Shared Interactions (v1.0)
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile Navigation Toggle
+  // 1. Mobile Navigation Toggle + Instant Page Prefetch
   const toggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
   if (toggle && navLinks) {
@@ -9,6 +9,21 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-expanded", String(open));
     });
   }
+
+  const prefetched = new Set();
+  document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+    const prefetch = () => {
+      const href = link.getAttribute("href");
+      if (!href || prefetched.has(href)) return;
+      prefetched.add(href);
+      const l = document.createElement("link");
+      l.rel = "prefetch";
+      l.href = href;
+      document.head.appendChild(l);
+    };
+    link.addEventListener("pointerenter", prefetch, { once: true });
+    link.addEventListener("touchstart", prefetch, { once: true, passive: true });
+  });
 
   // 2. Programs Search & Category Filter (programs.html)
   const searchInput = document.getElementById("program-search");
