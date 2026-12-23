@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Impact — Kingston YMCA</title>
+  <meta name="description" content="Support Kingston YMCA facility upgrades, corporate partnerships, Hurricane Melissa recovery, and volunteer opportunities.">
+  <meta property="og:image" content="assets/images/facility-flags-pool.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">Y</span>
+        <span>Kingston YMCA</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="community.html">Community</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">2026 Impact &amp; Partnerships</span>
+          <h1>Sustaining Our Campus &amp; Communities</h1>
+          <p>From restoring the <strong>Y's Menettes Resource Centre</strong> in Westmoreland alongside the NY State Assembly delegation to partnering with <strong>JN Foundation</strong> (Summer Camp) and <strong>Burger King</strong> (Annual Swim Meet), community support powers everything we do.</p>
+        </div>
+        <div class="media-16x9">
+          <img src="assets/images/facility-flags-pool.jpg" alt="Kingston YMCA pool with flags and community spectators">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inquire">
+      <div class="container" style="max-width:680px;">
+        <span class="eyebrow">Get Involved</span>
+        <h2>Volunteer, Partner, or Inquire</h2>
+        <p>Interested in assisting with swimming classes, corporate sponsorship, or membership registration? Send us a note below.</p>
+
+        <form id="involved-form" novalidate>
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input class="input-field" id="full-name" name="name" type="text" required placeholder="e.g. Shavanie Johnson">
+            <span class="error-msg">Please enter your full name.</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input class="input-field" id="email" name="email" type="email" required placeholder="you@example.com">
+            <span class="error-msg">Enter a valid email address, like you@example.com.</span>
+          </div>
+          <div class="form-group">
+            <label for="interest">How would you like to get involved?</label>
+            <select class="input-field" id="interest" name="interest" required>
+              <option value="">Select an option...</option>
+              <option value="membership">Membership Inquiry (Youth / Adult / Family)</option>
+              <option value="volunteer-swim">Assist with Swimming Classes</option>
+              <option value="partnership">Corporate / Community Partnership</option>
+              <option value="facility">Facility &amp; Skills Centre Support</option>
+            </select>
+            <span class="error-msg">Please choose an option.</span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea class="input-field" id="message" name="message" rows="4" required placeholder="Tell us how we can help..."></textarea>
+            <span class="error-msg">Please include a short message.</span>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;gap:0.6rem;align-items:flex-start;font-weight:500;">
+              <input type="checkbox" required style="margin-top:0.25rem;">
+              <span>I consent to Kingston YMCA using this information to respond to my inquiry.</span>
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p id="form-status" style="display:none; margin-top:1rem; font-weight:700; color:var(--ymca-red-dark);"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">© 2026 Kingston YMCA · 21 Hope Road, Kingston 10 · (876) 754-9034</div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
