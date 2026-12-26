@@ -25,6 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("touchstart", prefetch, { once: true, passive: true });
   });
 
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+  const track = document.getElementById("program-carousel");
+  if (prevBtn && nextBtn && track) {
+    prevBtn.addEventListener("click", () => track.scrollBy({ left: -330, behavior: "smooth" }));
+    nextBtn.addEventListener("click", () => track.scrollBy({ left: 330, behavior: "smooth" }));
+  }
+
   // 2. Programs Search & Category Filter (programs.html)
   const searchInput = document.getElementById("program-search");
   const pills = document.querySelectorAll("[data-filter]");

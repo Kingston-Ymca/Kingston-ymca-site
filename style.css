@@ -32,7 +32,25 @@ a { color: inherit; }
 
 .container { width: min(1140px, 92%); margin-inline: auto; }
 .section { padding: 4.5rem 0; }
-.section-alt { background: var(--slate-50); }
+.section-alt { background: #f1f5f9; }
+.section-warm { background: var(--ymca-red-soft); }
+.section-dark { background: var(--slate-950); color: var(--white); }
+.section-dark p { color: #cbd5e1; }
+.section-dark .eyebrow { color: #fca5a5; }
+.img-placeholder {
+  aspect-ratio: 16 / 9; border-radius: var(--radius);
+  background: #e2e8f0; border: 2px dashed #94a3b8;
+  display: grid; place-items: center; text-align: center;
+  padding: 1.5rem; color: var(--slate-600); font-weight: 600;
+}
+.carousel-wrap { position: relative; }
+.carousel-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 320px);
+  gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; padding-bottom: 0.75rem;
+}
+.carousel-track > * { scroll-snap-align: start; }
+.carousel-controls { display: flex; gap: 0.5rem; margin-top: 1rem; }
 .eyebrow {
   display: inline-block;
   font-size: 0.8rem;
