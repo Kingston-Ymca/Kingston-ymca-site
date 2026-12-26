@@ -52,66 +52,57 @@
       </div>
     </section>
 
-    <section class="section section-warm">
-      <div class="container">
-        <span class="eyebrow">Explore Our Core Programmes</span>
-        <h2>Something for Every Age at 21 Hope Road</h2>
-        <div class="carousel-wrap">
-          <div id="program-carousel" class="carousel-track">
-            <article class="card">
-              <div class="media-4x3"><img loading="lazy" decoding="async" src="assets/images/facility-flags-pool.jpg" alt="Kingston YMCA pool and members"></div>
-              <div class="card-body">
-                <h3>Join the Y</h3>
-                <p>Annual memberships for Youth (J$4,500), Adult (J$7,000), and Family (J$15,000 up to 6).</p>
-                <a class="btn btn-outline" href="membership.html">View Tiers</a>
-              </div>
-            </article>
-            <article class="card">
-              <div class="media-4x3"><img loading="lazy" decoding="async" src="assets/images/aquatics-lessons.jpg" alt="Aquatics and Learn to Swim"></div>
-              <div class="card-body">
-                <h3>Aquatics</h3>
-                <p>Learn-to-Swim, Toddlers &amp; Parent, Adult Swim, School Groups, and Masters.</p>
-                <a class="btn btn-outline" href="programs.html">See Times</a>
-              </div>
-            </article>
-            <article class="card">
-              <div class="media-4x3"><img loading="lazy" decoding="async" src="assets/images/camp-pool-group.jpg" alt="Kingston YMCA Summer Programme"></div>
-              <div class="card-body">
-                <h3>Summer Programme</h3>
-                <p>Our annual Summer Camp blending aquatics, sports, creative arts, and mentorship.</p>
-                <a class="btn btn-outline" href="programs.html">Learn More</a>
-              </div>
-            </article>
-            <article class="card">
-              <div class="media-4x3"><img loading="lazy" decoding="async" src="assets/images/taekwondo-placeholder.jpg" alt="Tae-Kwon-Do training"></div>
-              <div class="card-body">
-                <h3>Tae-Kwon-Do</h3>
-                <p>Discipline, fitness, and self-defense for Youths and Adults every Tue, Thu &amp; Sat.</p>
-                <a class="btn btn-outline" href="programs.html">View Schedule</a>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-body">
-                <span class="eyebrow">Youth Development</span>
-                <h3>After-School STEM Programme</h3>
-                <p>Hands-on science, technology, and homework support in a safe, encouraging space.</p>
-                <a class="btn btn-outline" href="community.html#inquire">Inquire Now</a>
-              </div>
-            </article>
-            <article class="card">
-              <div class="media-4x3"><img loading="lazy" decoding="async" src="assets/images/events-swim-meet.jpg" alt="Community outreach and events"></div>
-              <div class="card-body">
-                <h3>Support Our Community</h3>
-                <p>Volunteer 40–60 hours, partner with our programmes, or back campus upgrades.</p>
-                <a class="btn btn-outline" href="community.html">Get Involved</a>
-              </div>
-            </article>
+    <section class="carousel-wrap" aria-label="Featured Kingston YMCA Programmes">
+      <div id="program-carousel" class="carousel-track">
+        <article class="split-slide">
+          <div class="split-media"><img loading="lazy" decoding="async" src="assets/images/facility-flags-pool.jpg" alt="Kingston YMCA pool and members"></div>
+          <div class="split-content bg-blue">
+            <h3>Join the Y!</h3>
+            <p>Annual memberships for Youth (J$4,500), Adult (J$7,000), and Family (J$15,000 up to 6).</p>
+            <a class="btn btn-light" href="membership.html">Join Now</a>
           </div>
-          <div class="carousel-controls">
-            <button id="carousel-prev" class="btn btn-outline" type="button" aria-label="Previous programmes">← Prev</button>
-            <button id="carousel-next" class="btn btn-outline" type="button" aria-label="Next programmes">Next →</button>
+        </article>
+        <article class="split-slide">
+          <div class="split-media"><img loading="lazy" decoding="async" src="assets/images/aquatics-lessons.jpg" alt="Aquatics and Learn to Swim"></div>
+          <div class="split-content bg-red">
+            <h3>Aquatics &amp; Swim</h3>
+            <p>Learn-to-Swim, Toddlers &amp; Parent, Adult Swim, School Groups, and Masters.</p>
+            <a class="btn btn-light" href="programs.html">See Times</a>
           </div>
-        </div>
+        </article>
+        <article class="split-slide">
+          <div class="split-media"><img loading="lazy" decoding="async" src="assets/images/camp-pool-group.jpg" alt="Kingston YMCA Summer Programme"></div>
+          <div class="split-content bg-navy">
+            <h3>Summer Programme</h3>
+            <p>Our annual Summer Camp blending aquatics, sports, creative arts, and mentorship.</p>
+            <a class="btn btn-light" href="programs.html">Learn More</a>
+          </div>
+        </article>
+        <article class="split-slide">
+          <div class="split-media"><img loading="lazy" decoding="async" src="assets/images/taekwondo-placeholder.jpg" alt="Tae-Kwon-Do training"></div>
+          <div class="split-content bg-blue">
+            <h3>Tae-Kwon-Do</h3>
+            <p>Discipline, fitness, and self-defense for Youths and Adults every Tue, Thu &amp; Sat.</p>
+            <a class="btn btn-light" href="programs.html">View Schedule</a>
+          </div>
+        </article>
+        <article class="split-slide">
+          <div class="split-media"><img loading="lazy" decoding="async" src="assets/images/events-swim-meet.jpg" alt="Community outreach and events"></div>
+          <div class="split-content bg-red">
+            <h3>Support Our Community</h3>
+            <p>Volunteer 40–60 hours, partner with our STEM &amp; Skills programmes, or back campus upgrades.</p>
+            <a class="btn btn-light" href="community.html">Get Involved</a>
+          </div>
+        </article>
+      </div>
+      <button id="carousel-prev" class="carousel-arrow prev" type="button" aria-label="Previous slide">‹</button>
+      <button id="carousel-next" class="carousel-arrow next" type="button" aria-label="Next slide">›</button>
+      <div class="carousel-dots" aria-label="Slide indicators">
+        <button class="carousel-dot active" type="button" aria-label="Slide 1"></button>
+        <button class="carousel-dot" type="button" aria-label="Slide 2"></button>
+        <button class="carousel-dot" type="button" aria-label="Slide 3"></button>
+        <button class="carousel-dot" type="button" aria-label="Slide 4"></button>
+        <button class="carousel-dot" type="button" aria-label="Slide 5"></button>
       </div>
     </section>
 

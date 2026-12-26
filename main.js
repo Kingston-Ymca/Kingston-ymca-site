@@ -28,9 +28,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const prevBtn = document.getElementById("carousel-prev");
   const nextBtn = document.getElementById("carousel-next");
   const track = document.getElementById("program-carousel");
+  const dots = document.querySelectorAll(".carousel-dot");
   if (prevBtn && nextBtn && track) {
-    prevBtn.addEventListener("click", () => track.scrollBy({ left: -330, behavior: "smooth" }));
-    nextBtn.addEventListener("click", () => track.scrollBy({ left: 330, behavior: "smooth" }));
+    const slides = track.querySelectorAll(".split-slide");
+    let idx = 0;
+    const goTo = (n) => {
+      idx = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    };
+    prevBtn.addEventListener("click", () => goTo(idx - 1));
+    nextBtn.addEventListener("click", () => goTo(idx + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
   }
 
   // 2. Programs Search & Category Filter (programs.html)
