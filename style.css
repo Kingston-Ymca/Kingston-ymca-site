@@ -32,6 +32,7 @@ a { color: inherit; }
 
 .container { width: min(1140px, 92%); margin-inline: auto; }
 .section { padding: 4.5rem 0; }
+.section-cream { background: #fdf8f6; }
 .section-alt { background: #f1f5f9; }
 .section-warm { background: var(--ymca-red-soft); }
 .section-dark { background: var(--slate-950); color: var(--white); }
