@@ -36,6 +36,7 @@ a { color: inherit; }
 .section-alt { background: #f1f5f9; }
 .section-warm { background: var(--ymca-red-soft); }
 .section-dark { background: var(--slate-950); color: var(--white); }
+.section-black { background: #000000; color: var(--white); }
 .section-dark p { color: #cbd5e1; }
 .section-dark .eyebrow { color: #fca5a5; }
 .img-placeholder {
@@ -182,11 +183,12 @@ a { color: inherit; }
 
 /* Stats Strip */
 .stat-card {
-  background: var(--slate-950); color: var(--white);
+  background: var(--white); color: var(--slate-950);
+  border-top: 4px solid var(--ymca-red);
   padding: 1.5rem; border-radius: var(--radius); text-align: center;
 }
-.stat-num { font-size: 2rem; font-weight: 800; color: #fca5a5; display: block; }
-.stat-label { font-size: 0.9rem; color: #cbd5e1; }
+.stat-num { font-size: 2rem; font-weight: 800; color: var(--ymca-red); display: block; }
+.stat-label { font-size: 0.9rem; color: var(--slate-600); font-weight: 600; }
 
 /* Filter Pills & Search */
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem; align-items: center; }
