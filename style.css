@@ -98,9 +98,8 @@ a { color: inherit; }
 /* Header & Navigation */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--slate-200);
+  background: #000000;
+  border-bottom: 1px solid #1e293b;
 }
 .nav-bar {
   display: flex; align-items: center; justify-content: space-between;
@@ -109,7 +108,7 @@ a { color: inherit; }
 .brand {
   display: flex; align-items: center; gap: 0.65rem;
   text-decoration: none; font-weight: 800; font-size: 1.1rem;
-  color: var(--slate-950);
+  color: var(--white);
 }
 .brand-logo {
   width: 40px; height: 40px; border-radius: 14px;
@@ -121,12 +120,12 @@ a { color: inherit; }
 .nav-links a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem;
   text-decoration: none; font-weight: 600; font-size: 0.95rem;
-  color: var(--ymca-red); border-radius: 8px; white-space: nowrap;
+  color: #f8fafc; border-radius: 8px; white-space: nowrap;
 }
-.nav-links a.active { background: var(--ymca-red-soft); color: var(--ymca-red-dark); }
+.nav-links a.active { background: var(--ymca-red); color: var(--white); }
 .nav-toggle {
   display: none; min-width: 44px; min-height: 44px;
-  background: var(--slate-50); border: 1px solid var(--slate-200);
+  background: #1e293b; color: var(--white); border: 1px solid #334155;
   border-radius: 8px; font-size: 1.25rem; cursor: pointer;
 }
 
@@ -224,8 +223,8 @@ label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9
   .nav-toggle { display: inline-grid; place-items: center; }
   .nav-links {
     display: none; position: absolute; top: 72px; left: 0; right: 0;
-    background: var(--white); flex-direction: column; padding: 1rem;
-    border-bottom: 1px solid var(--slate-200); box-shadow: var(--shadow-md);
+    background: #000000; flex-direction: column; padding: 1rem;
+    border-bottom: 1px solid #1e293b; box-shadow: var(--shadow-md);
   }
   .nav-links.open { display: flex; }
   .nav-links a { width: 100%; }
