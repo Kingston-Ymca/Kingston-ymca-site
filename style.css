@@ -178,6 +178,7 @@ a { color: inherit; }
 .card-body { padding: 1.35rem; }
 .media-16x9 { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--slate-200); }
 .media-4x3 { aspect-ratio: 4 / 3; overflow: hidden; background: var(--slate-200); }
+.media-16x9 img, .media-4x3 img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Stats Strip */
 .stat-card {
