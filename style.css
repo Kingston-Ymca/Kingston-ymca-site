@@ -37,8 +37,12 @@ a { color: inherit; }
 .section-warm { background: var(--ymca-red-soft); }
 .section-dark { background: var(--slate-950); color: var(--white); }
 .section-black { background: #000000; color: var(--white); }
-.section-dark p { color: #cbd5e1; }
-.section-dark .eyebrow { color: #fca5a5; }
+.section-blue { background: #0057a3; color: var(--white); }
+.section-red { background: var(--ymca-red); color: var(--white); }
+.section-dark p, .section-blue p, .section-red p { color: #e2e8f0; }
+.section-dark .eyebrow, .section-blue .eyebrow, .section-red .eyebrow { color: #fca5a5; }
+.section-blue .h-card, .section-red .h-card, .section-dark .h-card { color: var(--slate-950); }
+.section-blue .h-card p, .section-red .h-card p, .section-dark .h-card p { color: var(--slate-600); }
 .img-placeholder {
   aspect-ratio: 16 / 9; border-radius: var(--radius);
   background: #e2e8f0; border: 2px dashed #94a3b8;
