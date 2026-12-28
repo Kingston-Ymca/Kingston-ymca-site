@@ -183,12 +183,12 @@ a { color: inherit; }
 
 /* Stats Strip */
 .stat-card {
-  background: var(--white); color: var(--slate-950);
+  background: #000000; color: var(--white);
   border-top: 4px solid var(--ymca-red);
   padding: 1.5rem; border-radius: var(--radius); text-align: center;
 }
-.stat-num { font-size: 2rem; font-weight: 800; color: var(--ymca-red); display: block; }
-.stat-label { font-size: 0.9rem; color: var(--slate-600); font-weight: 600; }
+.stat-num { font-size: 2rem; font-weight: 800; color: var(--white); display: block; }
+.stat-label { font-size: 0.9rem; color: #e2e8f0; font-weight: 600; }
 
 /* Filter Pills & Search */
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem; align-items: center; }
