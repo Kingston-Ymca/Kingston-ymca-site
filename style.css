@@ -42,7 +42,7 @@ a { color: inherit; }
 .section-dark p, .section-blue p, .section-red p { color: #e2e8f0; }
 .section-dark .eyebrow, .section-blue .eyebrow, .section-red .eyebrow { color: #fca5a5; }
 .section-blue .h-card, .section-red .h-card, .section-dark .h-card { background: var(--white); color: var(--slate-950); border-color: var(--slate-200); }
-.section-blue .h-card p, .section-red .h-card p, .section-dark .h-card p { color: var(--slate-600); }
+.section-blue .h-card p, .section-red .h-card p, .section-dark .h-card p { color: var(--slate-800); font-weight: 500; font-size: 0.96rem; }
 .squircle-card {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
   background: var(--white); color: var(--slate-950); border: 1px solid var(--slate-200);
