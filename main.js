@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hideFreq: true,
         days: [{ value: "saturday", label: "Saturday (Only Day Available)" }],
         lockDay: true,
-        times: { saturday: [{ value: "toddler-9am", label: "9:00 AM – 9:30 AM (Fixed)" }] },
+        times: { saturday: [{ value: "toddler-9am", label: "9:00 AM – 10:00 AM (Fixed)" }] },
         lockTime: true
       },
       juniors: {
@@ -111,18 +111,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       },
       adult: {
-        name: "Adult Swimming",
+        name: "Adult Swimming (Members Only)",
         hideFreq: false,
         days: [
-          { value: "weekday", label: "Weekdays (Mon–Fri)" },
+          { value: "mwf", label: "Mon, Wed & Fri" },
+          { value: "tt", label: "Tue & Thu" },
           { value: "saturday", label: "Saturday (Separate Package)" }
         ],
         times: {
-          weekday: [{ value: "adult-5to7", label: "1-Hour Slot (5:00 PM – 7:00 PM)" }],
-          saturday: [
-            { value: "adult-sat-8am", label: "8:00 AM – 9:00 AM" },
-            { value: "adult-sat-3pm", label: "3:00 PM – 4:00 PM" }
-          ]
+          mwf: [{ value: "adult-mwf", label: "6:00 PM – 8:30 PM" }],
+          tt: [{ value: "adult-tt", label: "6:00 PM – 7:00 PM" }],
+          saturday: [{ value: "adult-sat", label: "3:00 PM – 5:00 PM" }]
         }
       },
       masters: {
@@ -140,9 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
       seniors: {
         name: "Senior Aqua Aerobics",
         hideFreq: true,
-        days: [{ value: "monday", label: "Mondays (Only Day Available)" }],
+        days: [{ value: "mw", label: "Mondays & Wednesdays (Only Days Available)" }],
         lockDay: true,
-        times: { monday: [{ value: "seniors-11am", label: "11:00 AM – 12:00 PM (Fixed)" }] },
+        times: { mw: [{ value: "seniors-12pm", label: "12:00 PM – 1:00 PM (Fixed)" }] },
         lockTime: true
       }
     };
@@ -177,9 +176,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function getPrice() {
       const m = tierEl.value === "member";
       if (progKey === "seniors") return m ? 1500 : 2250;
-      if (progKey === "toddlers" || progKey === "masters") return m ? 4800 : 7200;
-      const map = { "1": m ? 4800 : 7200, "2": m ? 7200 : 14000, "3": m ? 9000 : 18000, "4": m ? 10200 : 20000, "ind": m ? 1200 : 1800 };
-      return map[freqEl.value] || 4800;
+      if (progKey === "toddlers" || progKey === "masters") return m ? 5000 : 7400;
+      const map = { "1": m ? 5000 : 7400, "2": m ? 7400 : 14200, "3": m ? 9200 : 18200, "4": m ? 10400 : 20200, "ind": m ? 1400 : 2000 };
+      return map[freqEl.value] || 5000;
     }
 
     function updateUI() {
