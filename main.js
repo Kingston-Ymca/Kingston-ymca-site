@@ -10,6 +10,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  document.querySelectorAll(".nav-item > a").forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      if (window.matchMedia("(hover: none)").matches || window.innerWidth <= 780) {
+        e.preventDefault();
+        trigger.parentElement.classList.toggle("open");
+      }
+    });
+  });
+
   const prefetched = new Set();
   document.querySelectorAll('a[href$=".html"]').forEach((link) => {
     const prefetch = () => {

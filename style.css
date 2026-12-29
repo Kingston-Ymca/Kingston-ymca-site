@@ -171,6 +171,7 @@ a { color: inherit; }
 @media (hover: hover) {
   .nav-item:hover .nav-dropdown { display: block; }
 }
+.nav-item.open .nav-dropdown { display: block; }
 .nav-toggle {
   display: none; min-width: 44px; min-height: 44px;
   background: #1e293b; color: var(--white); border: 1px solid #334155;
