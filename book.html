@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book &amp; Pay — Kingston YMCA</title>
+  <meta name="description" content="Schedule your Kingston YMCA class days/times and proceed to payment.">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/ymca-logo.jpg" alt="Kingston YMCA logo">
+        <span>Kingston YMCA</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="programs.html">Programs</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section section-cream">
+    <div class="container" style="max-width:620px;">
+      <span class="eyebrow">Class Scheduling &amp; Checkout</span>
+      <h1 id="bk-title">Book &amp; Pay</h1>
+      <p>Select your membership status, package, and preferred day/time below.</p>
+
+      <form id="bk-form" class="card" style="padding:1.5rem; margin-top:1.5rem;">
+        <div class="form-group">
+          <label for="bk-tier">Membership Status</label>
+          <select id="bk-tier" class="input-field">
+            <option value="member">YMCA Member (Reduced Rate)</option>
+            <option value="non-member">Non-Member</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bk-freq">Session Package</label>
+          <select id="bk-freq" class="input-field">
+            <option value="1">1 hr / week (1 month)</option>
+            <option value="2">2 hrs / week (1 month)</option>
+            <option value="ind">Individual Lesson</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bk-day">Preferred Day</label>
+          <select id="bk-day" class="input-field">
+            <option value="weekday">Weekdays (Mon–Fri · 3:00 PM – 4:00 PM)</option>
+            <option value="saturday">Saturday (Pick a Session)</option>
+          </select>
+        </div>
+        <div id="bk-sat-wrap" class="form-group" style="display:none;">
+          <label for="bk-sat-session">Saturday Swim Class Time</label>
+          <select id="bk-sat-session" class="input-field">
+            <option value="sat-1">Session 1 — 9:00 AM – 10:00 AM</option>
+            <option value="sat-2">Session 2 — 10:15 AM – 11:15 AM</option>
+            <option value="sat-3">Session 3 — 11:30 AM – 12:30 PM</option>
+            <option value="sat-4">Session 4 — 12:45 PM – 1:45 PM</option>
+            <option value="sat-5">Session 5 — 2:00 PM – 3:00 PM</option>
+          </select>
+        </div>
+        <div>
+          <strong style="font-size:0.9rem;">Booked Spots for This Time:</strong>
+          <div id="bk-dots" class="spot-dots"></div>
+          <p id="bk-spots-text" style="font-size:0.85rem; margin-bottom:1rem;"></p>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-top:0.75rem; border-top:1px solid var(--slate-200);">
+          <strong>Total Due:</strong>
+          <strong id="bk-total" style="font-size:1.25rem; color:var(--ymca-red);">J$4,800</strong>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Reserve &amp; Proceed to Payment</button>
+        <p id="bk-status" style="display:none; margin-top:0.85rem; font-weight:600; color:var(--ymca-red-dark);"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Kingston YMCA</h4>
+        <p style="color:#cbd5e1;">21 Hope Road, Kingston 10, Jamaica<br>Phone: (876) 563-1055 / 754-9034<br>Email: info.kymca@gmail.com</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="programs.html">Programs &amp; Schedules</a></li>
+          <li><a href="membership.html">Membership &amp; Rates</a></li>
+          <li><a href="about.html">About &amp; History</a></li>
+          <li><a href="community.html">Community Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Vision</h4>
+        <p style="color:#cbd5e1;">"Every Youth makes a positive impact on society."</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Kingston YMCA · Spirit, Mind &amp; Body</div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

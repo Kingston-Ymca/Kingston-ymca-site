@@ -76,7 +76,7 @@
                   2 hrs/wk: J$7,200 (M) / J$14,000 (NM)
                 </p>
               </div>
-              <div class="h-card-actions"><a class="btn btn-primary" href="#" data-book="Learn to Swim — Juniors">Book &amp; Pay</a></div>
+              <div class="h-card-actions"><a class="btn btn-primary" href="book.html?program=Learn%20to%20Swim%20%E2%80%94%20Juniors">Book &amp; Pay</a></div>
             </div>
           </article>
 
@@ -214,60 +214,6 @@
       </div>
     </section>
   </main>
-
-  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bk-title">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-        <h3 id="bk-title" style="margin:0;">Book Class &amp; Schedule</h3>
-        <button id="bk-close" class="btn btn-outline" type="button" style="min-height:36px; padding:0.25rem 0.75rem;">✕</button>
-      </div>
-      <form id="bk-form">
-        <div class="form-group">
-          <label for="bk-tier">Membership Status</label>
-          <select id="bk-tier" class="input-field">
-            <option value="member">YMCA Member (Reduced Rate)</option>
-            <option value="non-member">Non-Member</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="bk-freq">Session Package</label>
-          <select id="bk-freq" class="input-field">
-            <option value="1">1 hr / week (1 month)</option>
-            <option value="2">2 hrs / week (1 month)</option>
-            <option value="ind">Individual Lesson</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="bk-day">Preferred Day</label>
-          <select id="bk-day" class="input-field">
-            <option value="weekday">Weekdays (Mon–Fri · 3:00 PM – 4:00 PM)</option>
-            <option value="saturday">Saturday (Pick a Session)</option>
-          </select>
-        </div>
-        <div id="bk-sat-wrap" class="form-group" style="display:none;">
-          <label for="bk-sat-session">Saturday Swim Class Time</label>
-          <select id="bk-sat-session" class="input-field">
-            <option value="sat-1">Session 1 — 9:00 AM – 10:00 AM</option>
-            <option value="sat-2">Session 2 — 10:15 AM – 11:15 AM</option>
-            <option value="sat-3">Session 3 — 11:30 AM – 12:30 PM</option>
-            <option value="sat-4">Session 4 — 12:45 PM – 1:45 PM</option>
-            <option value="sat-5">Session 5 — 2:00 PM – 3:00 PM</option>
-          </select>
-        </div>
-        <div>
-          <strong style="font-size:0.9rem;">Booked Spots for This Time:</strong>
-          <div id="bk-dots" class="spot-dots"></div>
-          <p id="bk-spots-text" style="font-size:0.85rem; margin-bottom:1rem;"></p>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-top:0.75rem; border-top:1px solid var(--slate-200);">
-          <strong>Total Due:</strong>
-          <strong id="bk-total" style="font-size:1.25rem; color:var(--ymca-red);">J$4,800</strong>
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%;">Reserve &amp; Proceed to Payment</button>
-        <p id="bk-status" style="display:none; margin-top:0.85rem; font-weight:600; color:var(--ymca-red-dark);"></p>
-      </form>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container footer-grid">
