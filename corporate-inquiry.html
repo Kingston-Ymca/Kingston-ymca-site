@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Swimming Inquiry — Kingston YMCA</title>
+  <meta name="description" content="Submit a Corporate Swimming inquiry for your organization at Kingston YMCA, 21 Hope Road.">
+  <link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/ymca-logo.jpg" alt="Kingston YMCA logo">
+        <span>Kingston YMCA</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-item">
+          <a class="active" href="programs.html">Programs ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="programs.html">All Activities</a></li>
+            <li><a href="aquatics.html">Aquatics</a></li>
+            <li><a href="programs.html#taekwondo">Tae-Kwon-Do</a></li>
+            <li><a href="summer-camp.html">Summer Camp</a></li>
+            <li><a href="programs.html#skills">Skills &amp; Youth</a></li>
+            <li><a href="book.html">Book &amp; Pay</a></li>
+          </ul>
+        </li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section section-cream">
+    <div class="container" style="max-width:680px;">
+      <span class="eyebrow">Corporate Wellness &amp; Aquatics · J$16,800 Per Person</span>
+      <h1>Corporate Swimming Inquiry</h1>
+      <p>Organizations looking to book Corporate Swimming (June–August or September–November) can submit their details below for our team to review.</p>
+
+      <form id="involved-form" class="card" style="padding:1.5rem; margin-top:1.5rem;" novalidate>
+        <div class="form-group">
+          <label for="org-name">Organization Name</label>
+          <input class="input-field" id="org-name" name="org_name" type="text" required placeholder="e.g. Jamaica National Group">
+          <span class="error-msg">Please enter your organization's name.</span>
+        </div>
+        <div class="form-group">
+          <label for="contact-person">Contact Person (Setting This Up)</label>
+          <input class="input-field" id="contact-person" name="contact_person" type="text" required placeholder="Full name &amp; role (e.g. HR Manager)">
+          <span class="error-msg">Please enter the contact person's name.</span>
+        </div>
+        <div class="form-group">
+          <label for="org-email">Work Email Address</label>
+          <input class="input-field" id="org-email" name="email" type="email" required placeholder="you@company.com">
+          <span class="error-msg">Enter a valid email address.</span>
+        </div>
+        <div class="form-group">
+          <label for="org-phone">Phone Number</label>
+          <input class="input-field" id="org-phone" name="phone" type="tel" required placeholder="(876) 555-0199">
+          <span class="error-msg">Please enter a contact phone number.</span>
+        </div>
+        <div class="form-group">
+          <label for="headcount">Estimated Number of Participants</label>
+          <input class="input-field" id="headcount" name="headcount" type="number" min="1" required placeholder="e.g. 25">
+          <span class="error-msg">Please enter the estimated number of people.</span>
+        </div>
+        <div class="form-group">
+          <label for="season">Preferred Season</label>
+          <select class="input-field" id="season" name="season" required>
+            <option value="">Select a window...</option>
+            <option value="jun-aug">June – August</option>
+            <option value="sep-nov">September – November</option>
+          </select>
+          <span class="error-msg">Please select a preferred season.</span>
+        </div>
+        <div class="form-group">
+          <label for="org-notes">Additional Notes (Optional)</label>
+          <textarea class="input-field" id="org-notes" name="notes" rows="3" placeholder="e.g. competency assessments, preferred days, or adaptive swimming needs..."></textarea>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;gap:0.6rem;align-items:flex-start;font-weight:500;">
+            <input type="checkbox" required style="margin-top:0.25rem;">
+            <span>I consent to Kingston YMCA reviewing this inquiry and contacting our organization.</span>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Submit Corporate Inquiry</button>
+        <p id="form-status" style="display:none; margin-top:1rem; font-weight:700; color:var(--ymca-red-dark);"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Kingston YMCA</h4>
+        <p style="color:#cbd5e1;">21 Hope Road, Kingston 10, Jamaica<br>Phone: (876) 563-1055 / 754-9034<br>Email: info.kymca@gmail.com</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="programs.html">All Activities</a></li>
+          <li><a href="aquatics.html">Aquatics</a></li>
+          <li><a href="membership.html">Membership &amp; Rates</a></li>
+          <li><a href="community.html">Community Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Vision</h4>
+        <p style="color:#cbd5e1;">"Every Youth makes a positive impact on society."</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Kingston YMCA · Spirit, Mind &amp; Body</div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
