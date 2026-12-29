@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book &amp; Pay — Kingston YMCA</title>
-  <meta name="description" content="Schedule your Kingston YMCA class days/times and proceed to payment.">
+  <meta name="description" content="Schedule your Kingston YMCA class days/times, add to cart, and proceed to checkout.">
   <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
@@ -26,10 +26,10 @@
   </header>
 
   <main class="section section-cream">
-    <div class="container" style="max-width:620px;">
+    <div class="container" style="max-width:720px;">
       <span class="eyebrow">Class Scheduling &amp; Checkout</span>
       <h1 id="bk-title">Book &amp; Pay</h1>
-      <p>Select your membership status, package, and preferred day/time below.</p>
+      <p id="bk-subtitle">Select your package and preferred time below.</p>
 
       <form id="bk-form" class="card" style="padding:1.5rem; margin-top:1.5rem;">
         <div class="form-group">
@@ -39,43 +39,54 @@
             <option value="non-member">Non-Member</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="bk-freq">Session Package</label>
+
+        <div id="bk-freq-wrap" class="form-group">
+          <label for="bk-freq">Package</label>
           <select id="bk-freq" class="input-field">
-            <option value="1">1 hr / week (1 month)</option>
-            <option value="2">2 hrs / week (1 month)</option>
+            <option value="1">1 day / week (1 month)</option>
+            <option value="2">2 days / week (1 month)</option>
+            <option value="3">3 days / week (1 month)</option>
+            <option value="4">4 days / week (1 month — 16 sessions)</option>
             <option value="ind">Individual Lesson</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label for="bk-day">Preferred Day</label>
-          <select id="bk-day" class="input-field">
-            <option value="weekday">Weekdays (Mon–Fri · 3:00 PM – 4:00 PM)</option>
-            <option value="saturday">Saturday (Pick a Session)</option>
-          </select>
+          <label for="bk-day">Day</label>
+          <select id="bk-day" class="input-field"></select>
         </div>
-        <div id="bk-sat-wrap" class="form-group" style="display:none;">
-          <label for="bk-sat-session">Saturday Swim Class Time</label>
-          <select id="bk-sat-session" class="input-field">
-            <option value="sat-1">Session 1 — 9:00 AM – 10:00 AM</option>
-            <option value="sat-2">Session 2 — 10:15 AM – 11:15 AM</option>
-            <option value="sat-3">Session 3 — 11:30 AM – 12:30 PM</option>
-            <option value="sat-4">Session 4 — 12:45 PM – 1:45 PM</option>
-            <option value="sat-5">Session 5 — 2:00 PM – 3:00 PM</option>
-          </select>
+
+        <div id="bk-time-wrap" class="form-group">
+          <label for="bk-time">Time Slot</label>
+          <select id="bk-time" class="input-field"></select>
         </div>
+
         <div>
           <strong style="font-size:0.9rem;">Booked Spots for This Time:</strong>
           <div id="bk-dots" class="spot-dots"></div>
           <p id="bk-spots-text" style="font-size:0.85rem; margin-bottom:1rem;"></p>
         </div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-top:0.75rem; border-top:1px solid var(--slate-200);">
-          <strong>Total Due:</strong>
+          <strong>Item Price:</strong>
           <strong id="bk-total" style="font-size:1.25rem; color:var(--ymca-red);">J$4,800</strong>
         </div>
-        <button class="btn btn-primary" type="submit" style="width:100%;">Reserve &amp; Proceed to Payment</button>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button id="bk-add-cart" class="btn btn-outline" type="button" style="flex:1;">Add to Cart</button>
+          <button id="bk-checkout-now" class="btn btn-primary" type="submit" style="flex:1;">Go Straight to Checkout</button>
+        </div>
         <p id="bk-status" style="display:none; margin-top:0.85rem; font-weight:600; color:var(--ymca-red-dark);"></p>
       </form>
+
+      <section id="cart-section" class="card" style="padding:1.5rem; margin-top:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <h3 style="margin:0;">Your Cart (<span id="cart-count">0</span>)</h3>
+          <strong id="cart-subtotal" style="color:var(--ymca-red);">J$0</strong>
+        </div>
+        <div id="cart-items"></div>
+        <button id="cart-checkout-btn" class="btn btn-primary" type="button" style="width:100%; margin-top:1rem; display:none;">Proceed to Checkout</button>
+      </section>
     </div>
   </main>
 

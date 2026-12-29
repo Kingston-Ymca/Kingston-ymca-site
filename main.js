@@ -1,4 +1,4 @@
-// Kingston YMCA — Shared Interactions (v2.0)
+// Kingston YMCA — Shared Interactions & Booking System
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Navigation Toggle + Instant Page Prefetch
   const toggle = document.querySelector(".nav-toggle");
@@ -43,19 +43,16 @@ document.addEventListener("DOMContentLoaded", () => {
     dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
   }
 
-  // 3. Inline Blur Validation & Consent Check (community.html)
+  // 3. Inline Blur Validation (community.html)
   const form = document.getElementById("involved-form");
   if (form) {
     const inputs = form.querySelectorAll(".input-field[required]");
-    const consent = form.querySelector('input[type="checkbox"][required]');
-
     inputs.forEach((input) => {
       input.addEventListener("blur", () => {
         const group = input.closest(".form-group");
         if (group) group.classList.toggle("invalid", !input.checkValidity());
       });
     });
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       let valid = true;
@@ -65,90 +62,207 @@ document.addEventListener("DOMContentLoaded", () => {
         if (group) group.classList.toggle("invalid", !ok);
         if (!ok) valid = false;
       });
-      if (consent && !consent.checked) {
-        valid = false;
-        consent.focus();
-      }
       if (!valid) return;
-
       const submitBtn = form.querySelector('button[type="submit"]');
       const status = document.getElementById("form-status");
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
       setTimeout(() => {
         if (status) {
           status.textContent = "Thank you! Your message for Kingston YMCA has been recorded.";
           status.style.display = "block";
         }
         form.reset();
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Message";
-        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; }
       }, 450);
     });
   }
 
-  // 4. Class Booking & Schedule Page (book.html)
+  // 4. Dedicated Booking & Cart System (book.html)
   const bkForm = document.getElementById("bk-form");
   if (bkForm) {
-    const titleEl = document.getElementById("bk-title");
+    const params = new URLSearchParams(window.location.search);
+    const progKey = params.get("program") || "juniors";
+
+    const PROGRAMS = {
+      toddlers: {
+        name: "Toddlers & Parent (9 mths – 3 yrs)",
+        hideFreq: true,
+        days: [{ value: "saturday", label: "Saturday (Only Day Available)" }],
+        lockDay: true,
+        times: { saturday: [{ value: "toddler-9am", label: "9:00 AM – 9:30 AM (Fixed)" }] },
+        lockTime: true
+      },
+      juniors: {
+        name: "Learn to Swim — Juniors",
+        hideFreq: false,
+        days: [
+          { value: "weekday", label: "Weekdays (Mon–Fri)" },
+          { value: "saturday", label: "Saturday (Separate Session Package)" }
+        ],
+        times: {
+          weekday: [{ value: "wk-3pm", label: "3:00 PM – 4:00 PM" }],
+          saturday: [
+            { value: "sat-1", label: "Session 1 — 9:00 AM – 10:00 AM", order: 1 },
+            { value: "sat-2", label: "Session 2 — 10:15 AM – 11:15 AM", order: 2 },
+            { value: "sat-3", label: "Session 3 — 11:30 AM – 12:30 PM", order: 3 },
+            { value: "sat-4", label: "Session 4 — 12:45 PM – 1:45 PM", order: 4 },
+            { value: "sat-5", label: "Session 5 — 2:00 PM – 3:00 PM", order: 5 }
+          ]
+        }
+      },
+      adult: {
+        name: "Adult Swimming",
+        hideFreq: false,
+        days: [
+          { value: "weekday", label: "Weekdays (Mon–Fri)" },
+          { value: "saturday", label: "Saturday (Separate Package)" }
+        ],
+        times: {
+          weekday: [{ value: "adult-5to7", label: "1-Hour Slot (5:00 PM – 7:00 PM)" }],
+          saturday: [
+            { value: "adult-sat-8am", label: "8:00 AM – 9:00 AM" },
+            { value: "adult-sat-3pm", label: "3:00 PM – 4:00 PM" }
+          ]
+        }
+      },
+      masters: {
+        name: "Masters Swimming (Members Only)",
+        hideFreq: true,
+        days: [
+          { value: "weekday", label: "Weekdays (Mon–Fri)" },
+          { value: "saturday", label: "Saturday" }
+        ],
+        times: {
+          weekday: [{ value: "masters-5am", label: "5:00 AM – 7:00 AM" }],
+          saturday: [{ value: "masters-6am", label: "6:00 AM – 9:00 AM" }]
+        }
+      },
+      seniors: {
+        name: "Senior Aqua Aerobics",
+        hideFreq: true,
+        days: [{ value: "monday", label: "Mondays (Only Day Available)" }],
+        lockDay: true,
+        times: { monday: [{ value: "seniors-11am", label: "11:00 AM – 12:00 PM (Fixed)" }] },
+        lockTime: true
+      }
+    };
+
+    const cfg = PROGRAMS[progKey] || PROGRAMS.juniors;
+    document.getElementById("bk-title").textContent = `Book: ${cfg.name}`;
+
+    const tierEl = document.getElementById("bk-tier");
+    const freqWrap = document.getElementById("bk-freq-wrap");
+    const freqEl = document.getElementById("bk-freq");
     const dayEl = document.getElementById("bk-day");
-    const satWrap = document.getElementById("bk-sat-wrap");
-    const satEl = document.getElementById("bk-sat-session");
+    const timeEl = document.getElementById("bk-time");
     const dotsEl = document.getElementById("bk-dots");
     const spotsText = document.getElementById("bk-spots-text");
     const totalEl = document.getElementById("bk-total");
-    const tierEl = document.getElementById("bk-tier");
-    const freqEl = document.getElementById("bk-freq");
     const statusEl = document.getElementById("bk-status");
 
-    const params = new URLSearchParams(window.location.search);
-    const prog = params.get("program");
-    if (prog && titleEl) titleEl.textContent = `Book: ${prog}`;
+    freqWrap.style.display = cfg.hideFreq ? "none" : "block";
+    dayEl.innerHTML = cfg.days.map((d) => `<option value="${d.value}">${d.label}</option>`).join("");
+    dayEl.disabled = Boolean(cfg.lockDay);
 
-    const BOOKED_COUNTS = {
-      weekday: 6,
-      "sat-1": 8,
-      "sat-2": 9,
-      "sat-3": 5,
-      "sat-4": 4,
-      "sat-5": 3
-    };
-    const MAX_SPOTS = 12;
+    const BOOKED_COUNTS = { "sat-1": 8, "sat-2": 9, "sat-3": 5, "sat-4": 4, "sat-5": 3, "toddler-9am": 6 };
+    let cart = JSON.parse(localStorage.getItem("kymca_cart_v1") || "[]");
 
-    function updateBookingUI() {
-      const isSat = dayEl.value === "saturday";
-      satWrap.style.display = isSat ? "block" : "none";
-      const key = isSat ? satEl.value : "weekday";
-      const booked = BOOKED_COUNTS[key] || 4;
-      dotsEl.innerHTML = Array.from({ length: MAX_SPOTS }, (_, i) =>
-        `<span class="spot-dot ${i < booked ? "booked" : ""}" title="${i < booked ? "Booked" : "Open"}"></span>`
-      ).join("");
-      spotsText.textContent = `${booked} of ${MAX_SPOTS} spots booked (${MAX_SPOTS - booked} open)`;
-
-      const isMember = tierEl.value === "member";
-      const prices = {
-        "1": isMember ? 4800 : 7200,
-        "2": isMember ? 7200 : 14000,
-        ind: isMember ? 1200 : 1800
-      };
-      totalEl.textContent = `J$${(prices[freqEl.value] || 4800).toLocaleString()}`;
+    function populateTimes() {
+      const list = cfg.times[dayEl.value] || [];
+      timeEl.innerHTML = list.map((t) => `<option value="${t.value}" data-order="${t.order || 0}">${t.label}</option>`).join("");
+      timeEl.disabled = Boolean(cfg.lockTime || list.length <= 1);
+      updateUI();
     }
 
-    [dayEl, satEl, tierEl, freqEl].forEach((el) => {
-      if (el) el.addEventListener("change", updateBookingUI);
-    });
-    updateBookingUI();
+    function getPrice() {
+      const m = tierEl.value === "member";
+      if (progKey === "seniors") return m ? 1500 : 2250;
+      if (progKey === "toddlers" || progKey === "masters") return m ? 4800 : 7200;
+      const map = { "1": m ? 4800 : 7200, "2": m ? 7200 : 14000, "3": m ? 9000 : 18000, "4": m ? 10200 : 20000, "ind": m ? 1200 : 1800 };
+      return map[freqEl.value] || 4800;
+    }
 
+    function updateUI() {
+      const booked = BOOKED_COUNTS[timeEl.value] || 4;
+      dotsEl.innerHTML = Array.from({ length: 12 }, (_, i) =>
+        `<span class="spot-dot ${i < booked ? "booked" : ""}"></span>`
+      ).join("");
+      spotsText.textContent = `${booked} of 12 spots booked (${12 - booked} open)`;
+      totalEl.textContent = `J$${getPrice().toLocaleString()}`;
+    }
+
+    function renderCart() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const sub = cart.reduce((s, item) => s + item.price, 0);
+      document.getElementById("cart-subtotal").textContent = `J$${sub.toLocaleString()}`;
+      const listEl = document.getElementById("cart-items");
+      const btnEl = document.getElementById("cart-checkout-btn");
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="margin:0;">Your cart is empty.</p>`;
+        btnEl.style.display = "none";
+        return;
+      }
+      btnEl.style.display = "block";
+      listEl.innerHTML = cart.map((item, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid var(--slate-200);">
+          <div><strong>${item.program}</strong><br><small>${item.dayLabel} · ${item.timeLabel} (${item.tier})</small></div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <strong>J$${item.price.toLocaleString()}</strong>
+            <button type="button" class="btn btn-outline" style="min-height:32px; padding:0.2rem 0.6rem;" onclick="removeCartItem(${i})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeCartItem = (i) => {
+      cart.splice(i, 1);
+      localStorage.setItem("kymca_cart_v1", JSON.stringify(cart));
+      renderCart();
+    };
+
+    function addCurrentToCart() {
+      const selectedOpt = timeEl.options[timeEl.selectedIndex];
+      const order = Number(selectedOpt?.dataset.order || 0);
+      if (progKey === "juniors" && dayEl.value === "saturday") {
+        const satOrders = cart.filter((x) => x.progKey === "juniors" && x.day === "saturday").map((x) => x.order);
+        if (satOrders.length > 0 && !satOrders.includes(order - 1) && !satOrders.includes(order + 1)) {
+          statusEl.textContent = "Saturday Juniors sessions must be consecutive (e.g., 9:00–10:00 then 10:15–11:15).";
+          statusEl.style.display = "block";
+          return false;
+        }
+      }
+      cart.push({
+        progKey,
+        program: cfg.name,
+        day: dayEl.value,
+        dayLabel: dayEl.options[dayEl.selectedIndex].text,
+        timeLabel: selectedOpt.text,
+        order,
+        tier: tierEl.value === "member" ? "Member" : "Non-Member",
+        price: getPrice()
+      });
+      localStorage.setItem("kymca_cart_v1", JSON.stringify(cart));
+      renderCart();
+      statusEl.textContent = "Added to cart!";
+      statusEl.style.display = "block";
+      return true;
+    }
+
+    dayEl.addEventListener("change", populateTimes);
+    [timeEl, tierEl, freqEl].forEach((el) => el.addEventListener("change", updateUI));
+    document.getElementById("bk-add-cart").addEventListener("click", addCurrentToCart);
     bkForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (statusEl) {
-        statusEl.textContent = "Slot reserved! Online card checkout (WiPay/Stripe) will connect here once merchant keys are added.";
-        statusEl.style.display = "block";
+      if (addCurrentToCart()) {
+        statusEl.textContent = "Proceeding to checkout! Online card payment (WiPay/Stripe) will connect here.";
       }
     });
+    document.getElementById("cart-checkout-btn").addEventListener("click", () => {
+      statusEl.textContent = `Checking out ${cart.length} item(s) — online card payment (WiPay/Stripe) will connect here.`;
+      statusEl.style.display = "block";
+    });
+
+    populateTimes();
+    renderCart();
   }
 });
