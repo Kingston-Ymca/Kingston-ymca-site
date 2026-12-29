@@ -41,6 +41,9 @@ a { color: inherit; }
 .section-red { background: var(--ymca-red); color: var(--white); }
 .section-green { background: #fef3c7; color: var(--slate-950); }
 .section-green .h-card { background: var(--white); color: var(--slate-950); border-color: #fde68a; }
+.section-earth { background: #6b3f22; color: var(--white); }
+.section-earth .h-card { background: var(--white); color: var(--slate-950); border-color: var(--slate-200); }
+.section-earth .h-card p { color: var(--slate-800); font-weight: 500; font-size: 0.96rem; }
 .section-green .h-card p { color: var(--slate-800); font-weight: 500; font-size: 0.96rem; }
 .section-dark p, .section-blue p, .section-red p { color: #e2e8f0; }
 .section-dark .eyebrow, .section-blue .eyebrow, .section-red .eyebrow { color: #fca5a5; }
