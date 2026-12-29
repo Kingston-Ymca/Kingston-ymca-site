@@ -213,7 +213,7 @@ a { color: inherit; }
 .media-16x9 img, .media-4x3 img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Horizontal Program Cards */
-.h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; }
+.h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; }
 .h-card {
   display: grid; grid-template-columns: 38% 1fr;
   background: var(--white); border: 1px solid var(--slate-200);
