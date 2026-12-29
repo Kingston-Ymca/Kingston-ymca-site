@@ -39,9 +39,9 @@ a { color: inherit; }
 .section-black { background: #000000; color: var(--white); }
 .section-blue { background: #0057a3; color: var(--white); }
 .section-red { background: var(--ymca-red); color: var(--white); }
-.section-green { background: #fef3c7; color: var(--slate-950); }
-.section-green .h-card { background: var(--white); color: var(--slate-950); border-color: #fde68a; }
-.section-earth { background: #6b3f22; color: var(--white); }
+.section-green { background: var(--white); color: var(--slate-950); }
+.section-green .h-card { background: var(--white); color: var(--slate-950); border-color: var(--slate-200); }
+.section-earth { background: #e7e5e4; color: var(--slate-950); }
 .section-earth .h-card { background: var(--white); color: var(--slate-950); border-color: var(--slate-200); }
 .section-earth .h-card p { color: var(--slate-800); font-weight: 500; font-size: 0.96rem; }
 .section-green .h-card p { color: var(--slate-800); font-weight: 500; font-size: 0.96rem; }
