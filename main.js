@@ -13,7 +13,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".nav-item > a").forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
+      e.stopPropagation();
       trigger.parentElement.classList.toggle("open");
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".nav-item.open").forEach((item) => {
+      if (!item.contains(e.target)) item.classList.remove("open");
     });
   });
 

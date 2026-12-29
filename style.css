@@ -163,15 +163,17 @@ a { color: inherit; }
 .nav-links a.active { background: var(--ymca-red); color: var(--white); }
 .nav-item { position: relative; }
 .nav-dropdown {
-  display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+  position: absolute; top: 100%; left: 0; min-width: 210px;
   background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
   padding: 0.4rem; list-style: none; box-shadow: var(--shadow-md); z-index: 60;
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .nav-dropdown a { width: 100%; min-height: 40px; font-size: 0.9rem; }
 @media (hover: hover) {
-  .nav-item:hover .nav-dropdown { display: block; }
+  .nav-item:hover .nav-dropdown { opacity: 1; transform: translateY(0); pointer-events: auto; }
 }
-.nav-item.open .nav-dropdown { display: block; }
+.nav-item.open .nav-dropdown { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .nav-toggle {
   display: none; min-width: 44px; min-height: 44px;
   background: #1e293b; color: var(--white); border: 1px solid #334155;
