@@ -6,7 +6,7 @@
   <title>Community Impact — Kingston YMCA</title>
   <meta name="description" content="Support Kingston YMCA facility upgrades, corporate partnerships, Hurricane Melissa recovery, and volunteer opportunities.">
   <meta property="og:image" content="assets/images/facility-flags-pool.jpg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +18,17 @@
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="programs.html">Programs</a></li>
+        <li class="nav-item">
+          <a href="programs.html">Programs ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="programs.html">All Activities</a></li>
+            <li><a href="aquatics.html">Aquatics</a></li>
+            <li><a href="programs.html#taekwondo">Tae-Kwon-Do</a></li>
+            <li><a href="summer-camp.html">Summer Camp</a></li>
+            <li><a href="programs.html#skills">Skills &amp; Youth</a></li>
+            <li><a href="book.html">Book &amp; Pay</a></li>
+          </ul>
+        </li>
         <li><a href="membership.html">Membership</a></li>
         <li><a href="about.html">About</a></li>
         <li><a class="active" href="community.html">Community</a></li>
@@ -87,7 +97,26 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-bottom">© 2026 Kingston YMCA · 21 Hope Road, Kingston 10 · (876) 754-9034</div>
+    <div class="container footer-grid">
+      <div>
+        <h4>Kingston YMCA</h4>
+        <p style="color:#cbd5e1;">21 Hope Road, Kingston 10, Jamaica<br>Phone: (876) 563-1055 / 754-9034<br>Email: info.kymca@gmail.com</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="programs.html">All Activities</a></li>
+          <li><a href="aquatics.html">Aquatics</a></li>
+          <li><a href="membership.html">Membership &amp; Rates</a></li>
+          <li><a href="community.html">Community Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Vision</h4>
+        <p style="color:#cbd5e1;">"Every Youth makes a positive impact on society."</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Kingston YMCA · Spirit, Mind &amp; Body</div>
   </footer>
   <script src="main.js"></script>
 </body>

@@ -57,10 +57,12 @@ document.addEventListener("DOMContentLoaded", () => {
     dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
   }
 
-  // 3. Inline Blur Validation (community.html)
+  // 3. Inline Blur Validation (community.html & corporate-inquiry.html)
   const form = document.getElementById("involved-form");
   if (form) {
     const inputs = form.querySelectorAll(".input-field[required]");
+    const checkbox = form.querySelector('input[type="checkbox"][required]');
+    const status = document.getElementById("form-status");
     inputs.forEach((input) => {
       input.addEventListener("blur", () => {
         const group = input.closest(".form-group");
@@ -76,9 +78,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (group) group.classList.toggle("invalid", !ok);
         if (!ok) valid = false;
       });
+      if (checkbox && !checkbox.checked) {
+        valid = false;
+        if (status) {
+          status.textContent = "Please check the consent box before submitting.";
+          status.style.display = "block";
+        }
+      }
       if (!valid) return;
       const submitBtn = form.querySelector('button[type="submit"]');
-      const status = document.getElementById("form-status");
+      const originalText = submitBtn ? submitBtn.textContent : "Send Message";
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
       setTimeout(() => {
         if (status) {
@@ -86,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
           status.style.display = "block";
         }
         form.reset();
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Message"; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalText; }
       }, 450);
     });
   }
